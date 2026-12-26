@@ -1,0 +1,376 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+datasource db {
+  provider = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  bio          String    @default("")
+  role         String    @default("OWNER")
+  googleId     String?
+  blocked      Boolean   @default(false)
+  college      String    @default("")
+  course       String    @default("")
+  branch       String    @default("")
+  sem          Int       @default(0)
+  section      String    @default("")
+  rollNo       String    @default("")
+  devices      TrustedDevice[]
+  reviews      DocReview[]
+  studyDocs    StudyDoc[]
+  cr           CrRole?
+  teamId       String?
+  teamRef      Team?     @relation("TeamMembers", fields: [teamId], references: [id], onDelete: SetNull)
+  ledTeams     Team[]    @relation("TeamLeader")
+  habits       Habit[]
+  goals        Goal[]
+  alerts       Notification[]
+  messages     Message[]
+  muted        String    @default("")
+  phone         String?
+  phoneVerified Boolean   @default(false)
+  emailVerified Boolean   @default(false)
+  totpSecret    String?
+  totpEnabled   Boolean   @default(false)
+  recovery      String    @default("")
+  prefs         Json      @default("{}")
+  layout        String    @default("")
+  emailAlerts   Boolean   @default(false)
+  title         String    @default("")
+  department    String    @default("")
+  team          String    @default("")
+  manager       String    @default("")
+  location      String    @default("")
+  avatar        String?
+  links         Json      @default("[]")
+  projects      Json      @default("[]")
+  certs         Json      @default("[]")
+  files        FileAsset[]
+  timeEntries  TimeEntry[]
+  workspaceId  String
+  workspace    Workspace @relation(fields: [workspaceId], references: [id])
+  sessions     Session[]
+  notes        Note[]
+  createdAt    DateTime  @default(now())
+}
+model Session {
+  tokenHash String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  device    String   @default("")
+}
+model Workspace {
+  id       String    @id @default(cuid())
+  name       String
+  inviteCode String?
+  primary    Boolean  @default(false)
+  users    User[]
+  tasks    Task[]
+  projects Project[]
+  events   Event[]
+  messages Message[]
+  files    FileAsset[]
+  meetings Meeting[]
+  automations Automation[]
+  teams       Team[]
+}
+model Project {
+  id          String    @id @default(cuid())
+  name        String
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  tasks       Task[]
+  @@index([workspaceId])
+}
+model Task {
+  id          String    @id @default(cuid())
+  title       String
+  status      String    @default("TODO")
+  priority    String    @default("MEDIUM")
+  dueDate     DateTime?
+  assigneeId  String?
+  description String    @default("")
+  approval    String    @default("NONE")
+  submittedAt DateTime?
+  submittedBy String?
+  reviewNote  String    @default("")
+  reviewerId  String?
+  files       FileAsset[]
+  subtasks    Subtask[]
+  comments    TaskComment[]
+  projectId   String?
+  project     Project?  @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  @@index([workspaceId])
+}
+model Note {
+  id        String   @id @default(cuid())
+  title     String
+  body      String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  updatedAt DateTime @updatedAt
+}
+model Event {
+  id          String    @id @default(cuid())
+  title       String
+  date        DateTime
+  googleId    String?
+  ownerId     String?
+  creatorId   String?
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model Habit {
+  id     String   @id @default(cuid())
+  name   String
+  days   String @default("")
+  userId String
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+model Goal {
+  id       String @id @default(cuid())
+  title    String
+  progress Int    @default(0)
+  userId   String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+model Notification {
+  id        String   @id @default(cuid())
+  text      String
+  read      Boolean  @default(false)
+  category  String   @default("general")
+  key       String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  @@unique([userId, key])
+}
+
+model Message {
+  id          String    @id @default(cuid())
+  text        String
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  @@index([workspaceId, createdAt])
+}
+model FileAsset {
+  id          String    @id @default(cuid())
+  name        String
+  size        Int
+  mime        String
+  path        String
+  approved    Boolean   @default(true)
+  kind        String    @default("FILE")
+  taskId      String?
+  task        Task?     @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+}
+model Meeting {
+  id          String    @id @default(cuid())
+  title       String
+  startsAt    DateTime
+  link        String?
+  hostName    String
+  hostId      String
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+model Automation {
+  id          String    @id @default(cuid())
+  name        String
+  trigger     String
+  action      String
+  enabled     Boolean   @default(true)
+  runs        Int       @default(0)
+  lastRun     DateTime?
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+model TimeEntry {
+  id      String @id @default(cuid())
+  minutes Int
+  note    String @default("")
+  date    String
+  userId  String
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Subtask {
+  id     String  @id @default(cuid())
+  title  String
+  done   Boolean @default(false)
+  taskId String
+  task   Task    @relation(fields: [taskId], references: [id], onDelete: Cascade)
+}
+model TaskComment {
+  id        String   @id @default(cuid())
+  text      String
+  userName  String
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+model PasswordReset {
+  tokenHash String   @id
+  userId    String
+  expiresAt DateTime
+}
+
+model Otp {
+  id        String   @id @default(cuid())
+  userId    String
+  kind      String
+  target    String
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  sentAt    DateTime @default(now())
+  @@index([userId, kind])
+  @@index([codeHash])
+}
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String
+  workspaceId String
+  text        String
+  createdAt   DateTime @default(now())
+  @@index([workspaceId, createdAt])
+}
+model SavedView {
+  id     String @id @default(cuid())
+  name   String
+  query  String
+  userId String
+  @@index([userId])
+}
+model IntegrationConnection {
+  id           String    @id @default(cuid())
+  userId       String
+  provider     String
+  accessToken  String
+  refreshToken String
+  expiresAt    DateTime
+  lastSync     DateTime?
+  @@unique([userId, provider])
+}
+
+model Team {
+  id          String    @id @default(cuid())
+  name        String
+  leaderId    String?
+  leader      User?     @relation("TeamLeader", fields: [leaderId], references: [id], onDelete: SetNull)
+  members     User[]    @relation("TeamMembers")
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  @@index([workspaceId])
+}
+
+model StudyDoc {
+  id         String   @id @default(cuid())
+  title      String
+  subject    String
+  code       String   @default("")
+  kind       String   @default("NOTES")
+  examYear   String   @default("")
+  college    String
+  course     String
+  branch     String   @default("")
+  sem        Int
+  section    String   @default("")
+  unit       Int      @default(0)
+  topics     String   @default("")
+  fileName   String
+  size       Int
+  path       String   @default("")
+  sha        String
+  status     String   @default("PENDING")
+  reason     String   @default("")
+  downloads  Int      @default(0)
+  uploaderId String
+  uploader   User     @relation(fields: [uploaderId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  bookmarks  Bookmark[]
+  reports    DocReport[]
+  @@index([status, course, branch, sem])
+  @@index([uploaderId])
+  @@index([sha])
+  reviews     DocReview[]
+}
+model Bookmark {
+  id     String   @id @default(cuid())
+  userId String
+  docId  String
+  doc    StudyDoc @relation(fields: [docId], references: [id], onDelete: Cascade)
+  @@unique([userId, docId])
+}
+model DocReport {
+  id        String   @id @default(cuid())
+  userId    String
+  docId     String
+  doc       StudyDoc @relation(fields: [docId], references: [id], onDelete: Cascade)
+  reason    String
+  createdAt DateTime @default(now())
+  @@unique([docId, userId])
+}
+model CrRole {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  college   String
+  course    String
+  branch    String   @default("")
+  sem       Int
+  section   String
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+  @@index([status, course, branch, sem, section])
+}
+
+model RateHit {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}
+
+model TrustedDevice {
+  tokenHash String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+}
+
+model DocReview {
+  id        String   @id @default(cuid())
+  docId     String
+  doc       StudyDoc @relation(fields: [docId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stars     Int
+  text      String   @default("")
+  createdAt DateTime @default(now())
+
+  @@unique([docId, userId])
+}

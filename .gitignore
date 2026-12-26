@@ -1,0 +1,9 @@
+node_modules
+.next
+.env
+app/generated
+*.tsbuildinfo
+uploads
+.env*
+!.env.example
+backups
