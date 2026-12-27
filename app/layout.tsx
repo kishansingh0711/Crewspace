@@ -5,9 +5,10 @@ import CookieNotice from "@/components/CookieNotice";
 export const metadata = {
   metadataBase: new URL("https://getcrewspace.onrender.com"),
 
-  title: "CREWSPACE",
+  title: "CREWSPACE — One space. Infinite possibilities.",
+
   description:
-    "One space. Infinite possibilities. Bring projects, tasks, calendars, files and team collaboration together in one workspace.",
+    "CREWSPACE brings projects, tasks, calendars, files, notes and team collaboration together in one organized workspace, helping teams plan work, stay connected and manage everyday productivity from a single place.",
 
   verification: {
     google: "tmmw-U27Km4UbzWWi4sEklh836bMuvB2cV-0x4YsVx0",
@@ -18,7 +19,7 @@ export const metadata = {
     siteName: "CREWSPACE",
     title: "CREWSPACE — One space. Infinite possibilities.",
     description:
-      "A workspace for projects, tasks, calendars, files and team collaboration.",
+      "CREWSPACE brings projects, tasks, calendars, files, notes and team collaboration together in one organized workspace, helping teams plan work, stay connected and manage everyday productivity from a single place.",
     url: "https://getcrewspace.onrender.com/",
     images: [
       {
@@ -34,7 +35,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "CREWSPACE — One space. Infinite possibilities.",
     description:
-      "One workspace for projects, tasks and team collaboration.",
+      "CREWSPACE brings projects, tasks, calendars, files, notes and team collaboration together in one organized workspace, helping teams plan work, stay connected and manage everyday productivity from a single place.",
     images: ["/opengraph-image"],
   },
 };
@@ -51,11 +52,6 @@ export default function Root({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta
-          name="google-site-verification"
-          content="tmmw-U27Km4UbzWWi4sEklh836bMuvB2cV-0x4YsVx0"
-        />
-
         <script dangerouslySetInnerHTML={{ __html: theme }} />
 
         <link
