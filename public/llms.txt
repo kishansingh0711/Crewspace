@@ -1,0 +1,40 @@
+# CREWSPACE
+
+> CREWSPACE is a workspace and productivity platform designed to bring projects, tasks, calendars, files, notes and team collaboration together in one place.
+
+One space. Infinite possibilities.
+
+## About CREWSPACE
+
+CREWSPACE provides a centralized workspace for organizing work, managing projects and collaborating with teams.
+
+## Product Features
+
+- Project Management
+- Task Management
+- Calendar and Scheduling
+- Team Collaboration
+- Team Chat
+- Meetings and Video Communication
+- File Management
+- Study Library
+- Notes and Personal Workspace
+- AI Assistant
+- Notifications
+- Analytics
+- User Profile and Settings
+
+## Website
+
+- [CREWSPACE](https://getcrewspace.onrender.com/): Main application.
+
+## Public Pages
+
+- [Privacy Policy](https://getcrewspace.onrender.com/privacy)
+- [Terms and Conditions](https://getcrewspace.onrender.com/terms)
+
+## Important Information
+
+Some workspace features require user authentication.
+
+Private dashboards, user data and authenticated resources are not public documentation.
