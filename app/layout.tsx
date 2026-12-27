@@ -3,13 +3,49 @@ import "./design.css";
 import CookieNotice from "@/components/CookieNotice";
 
 export const metadata = {
+  metadataBase: new URL("https://getcrewspace.onrender.com"),
+
   title: "CREWSPACE",
-  description: "One space. Infinite possibilities.",
+  description:
+    "One space. Infinite possibilities. Bring projects, tasks, calendars, files and team collaboration together in one workspace.",
+
+  verification: {
+    google: "tmmw-U27Km4UbzWWi4sEklh836bMuvB2cV-0x4YsVx0",
+  },
+
+  openGraph: {
+    type: "website",
+    siteName: "CREWSPACE",
+    title: "CREWSPACE — One space. Infinite possibilities.",
+    description:
+      "A workspace for projects, tasks, calendars, files and team collaboration.",
+    url: "https://getcrewspace.onrender.com/",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "CREWSPACE — One space. Infinite possibilities.",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "CREWSPACE — One space. Infinite possibilities.",
+    description:
+      "One workspace for projects, tasks and team collaboration.",
+    images: ["/opengraph-image"],
+  },
 };
 
 const theme = `try{document.documentElement.dataset.contrast=localStorage.getItem("contrast")||"normal";document.documentElement.dataset.motion=localStorage.getItem("motion")||"on";document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}`;
 
-export default function Root({ children }: { children: React.ReactNode }) {
+export default function Root({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const token = process.env.NEXT_PUBLIC_CF_TOKEN;
 
   return (
