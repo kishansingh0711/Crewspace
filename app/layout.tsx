@@ -23,9 +23,7 @@ export const metadata = {
     url: "https://getcrewspace.onrender.com/",
     images: [
       {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
+        url: "/CREWSPACE-thumbnail-light.png",
         alt: "CREWSPACE — One space. Infinite possibilities.",
       },
     ],
@@ -36,7 +34,7 @@ export const metadata = {
     title: "CREWSPACE — One space. Infinite possibilities.",
     description:
       "CREWSPACE brings projects, tasks, calendars, files, notes and team collaboration together in one organized workspace, helping teams plan work, stay connected and manage everyday productivity from a single place.",
-    images: ["/opengraph-image"],
+    images: ["/CREWSPACE-thumbnail-light.png"],
   },
 };
 
